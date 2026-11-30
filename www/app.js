@@ -60,7 +60,7 @@
 	var canvasRenderer;
 	var obliqueLink;
 	var activeBaseLayer;
-	var activeLayerAttribution = '© Klimadatastyrelsen / Dataforsyningen';
+	var activeLayerAttribution = '© DMI, Kort og Grunddata / Dataforsyningen';
 	var backgroundStatus = document.getElementById('background-status');
 	var allFeatures = [];
 	var pointFeaturesCache = [];
@@ -1178,7 +1178,7 @@
 			var year = String(properties.datetime || '').slice(0, 4) || 'ukendt år';
 			var direction = obliqueDirectionLabel(candidate.direction);
 			var imageAlt = 'Skråfoto-udsnit ' + direction;
-			var captionText = 'Skråfoto © Klimadatastyrelsen, ' + year + ' (' + direction + ')';
+			var captionText = 'Skråfoto © DMI, Kort og Grunddata, ' + year + ' (' + direction + ')';
 			var serial = ++renderSerial;
 			state.selectedDirection = candidate.direction;
 			previousButton.title = 'Vis skråfoto ' + obliqueDirectionLabel(
@@ -1872,7 +1872,7 @@
 			var layer = L.maplibreGL({
 				style: style,
 				attributionControl: {
-					customAttribution: '© Klimadatastyrelsen / Dataforsyningen'
+					customAttribution: '© <a href="https://dmikg.dk/" target="_blank" rel="noopener">DMI, Kort og Grunddata</a> / Dataforsyningen'
 				},
 				maxZoom: VECTOR_TILE_MAX_ZOOM_LEVEL,
 				preserveDrawingBuffer: true
@@ -2061,15 +2061,15 @@
 			crossOrigin: true,
 			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 		});
-		var aerialLayer = L.tileLayer.wms(
-			DATAFORSYNINGEN_URL + '/orto_foraar_DAF?service=WMS&token=' + encodeURIComponent(DATAFORSYNINGEN_TOKEN) + '&',
-			{
-				layers: 'orto_foraar_12_5',
-				maxZoom: AERIAL_MAX_ZOOM_LEVEL,
-				crossOrigin: true,
-				attribution: 'Indeholder data fra Klimadatastyrelsen, Ortofoto Forår, WMS-tjeneste'
-			}
-		);
+		var aerialLayerUrl = DATAFORDELER_WMTS_URL
+			+ '?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=orto_foraar_webm&STYLE=default&FORMAT=image%2Fjpeg'
+			+ '&TILEMATRIXSET=DFD_GoogleMapsCompatible&APIKEY=' + encodeURIComponent(DATAFORDELER_APIKEY)
+			+ '&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
+		var aerialLayer = L.tileLayer(aerialLayerUrl, {
+			maxZoom: AERIAL_MAX_ZOOM_LEVEL,
+			crossOrigin: true,
+			attribution: 'Indeholder data fra <a href="https://dmikg.dk/" target="_blank" rel="noopener">DMI, Kort og Grunddata</a>, GeoDanmark Ortofoto Forår, WMTS-tjeneste'
+		});
 		map = L.map('map', {
 			center: view.center,
 			zoom: view.zoom,
@@ -2083,8 +2083,8 @@
 			activeLayerAttribution = event.layer === osmLayer
 				? '© OpenStreetMap contributors'
 				: event.layer === aerialLayer
-					? 'Indeholder data fra Klimadatastyrelsen, Ortofoto Forår'
-					: '© Klimadatastyrelsen / Dataforsyningen';
+					? 'Indeholder data fra DMI, Kort og Grunddata, Ortofoto Forår'
+					: '© DMI, Kort og Grunddata / Dataforsyningen';
 			var maxZoom = event.layer.options.maxZoom;
 			map.setMaxZoom(maxZoom);
 			if (map.getZoom() > maxZoom) {
@@ -2098,7 +2098,7 @@
 				backgroundStatus.textContent = 'Vektorkortet kunne ikke indlæse alle ressourcer. Kontrollér Dataforsyningen-token og forbindelsen.';
 			});
 			activeBaseLayer = vectorLayer;
-			activeLayerAttribution = '© Klimadatastyrelsen / Dataforsyningen';
+			activeLayerAttribution = '© DMI, Kort og Grunddata / Dataforsyningen';
 			L.control.layers({
 				'Skærmkort (vektortiles)': vectorLayer,
 				'Luftfoto': aerialLayer,

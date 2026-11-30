@@ -2,6 +2,7 @@ var ADRESSEVAELGER_URL = 'https://adressevaelger.dk';
 var ADRESSEVAELGER_TOKEN = 'adressevaelger123';
 
 var DATAFORDELER_GRAPHQL_URL = 'https://graphql.datafordeler.dk/flexibleCurrent/v1';
+var DATAFORDELER_WMTS_URL = 'https://wmts.datafordeler.dk/GeoDanmarkOrto/orto_foraar_webm/1.0.0/WMTS';
 var DATAFORDELER_APIKEY = '';
 
 var DATAFORSYNINGEN_URL = 'https://api.dataforsyningen.dk';
@@ -22,7 +23,7 @@ var MIN_ZOOM_LEVEL = 15;
 var DEFAULT_CENTER = [ 55.676, 12.568 ];
 var DEFAULT_ZOOM_LEVEL = 17;
 var OSM_MAX_ZOOM_LEVEL = 19;
-var AERIAL_MAX_ZOOM_LEVEL = 21;
+var AERIAL_MAX_ZOOM_LEVEL = 20;
 var ADDRESS_SEARCH_ZOOM_LEVEL = 17;
 var YEAR_ANIMATION_INTERVALS = {
 	slow: 250,

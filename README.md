@@ -49,22 +49,24 @@ tjenestetokens/nøgler:
 | Felt | Værdi |
 | --- | --- |
 | `ADRESSEVAELGER_TOKEN` | Token til Adressevælgerens adresseopslag. |
-| `DATAFORDELER_APIKEY` | API-nøgle til Datafordelerens GraphQL-opslag. |
-| `DATAFORSYNINGEN_TOKEN` | Token til vektorkortet, luftfotolaget og skråfoto-forhåndsvisningen i bygningspopup. |
+| `DATAFORDELER_APIKEY` | API-nøgle til Datafordelerens GraphQL-opslag og ortofoto-WMTS. |
+| `DATAFORSYNINGEN_TOKEN` | Token til vektorkortet og skråfoto-forhåndsvisningen i bygningspopup. |
 
-Tjenesternes URL-felter er allerede udfyldt i eksempelfilen og behøver normalt
-ikke ændres. `BBR_DATA_URL` skal pege på FlatGeobuf-filen relativt til `www/`;
-standardværdien `local/bbr.fgb` passer til dataopsætningen ovenfor. De øvrige
-værdier styrer kortets startposition og zoom, minimum zoom, animationshastighed,
-punktmængden pr. animationstrin, histogrammets y-akses skalering, videoens
-billedfrekvens og CDN-adresserne til de eksterne biblioteker. `YEAR_HISTOGRAM_SCALE`
-er som standard `linear`; den kan også sættes til `logarithmic`.
+Tjenesternes URL-felter, herunder `DATAFORDELER_WMTS_URL`, er allerede udfyldt i
+eksempelfilen og behøver normalt ikke ændres. `BBR_DATA_URL` skal pege på
+FlatGeobuf-filen relativt til `www/`; standardværdien `local/bbr.fgb` passer
+til dataopsætningen ovenfor. De øvrige værdier styrer kortets startposition og
+zoom, minimum zoom, animationshastighed, punktmængden pr. animationstrin,
+histogrammets y-akses skalering, videoens billedfrekvens og CDN-adresserne til
+de eksterne biblioteker. `YEAR_HISTOGRAM_SCALE` er som standard `linear`; den
+kan også sættes til `logarithmic`.
 
 Baggrundslagene vises i rækkefølgen Skærmkort (vektortiles), Luftfoto og
 OpenStreetMap. Skærmkortet bruger Dataforsyningens officielle vektorstyle
 [3857_skaermkort_klassisk](https://cdn.dataforsyningen.dk/assets/vector_tiles_assets/latest/styles/official/3857_skaermkort_klassisk.json)
-i EPSG:3857. Vektorkortet kan zoomes til niveau 20, OpenStreetMap til 19 og
-luftfoto til 21.
+i EPSG:3857. Ortofotoet hentes fra Datafordelerens GeoDanmark Ortofoto Forår
+WMTS; udbyderen er [DMI, Kort og Grunddata](https://dmikg.dk/). Vektorkort og
+ortofoto kan zoomes til niveau 20, OpenStreetMap til 19.
 
 Skråfoto-forhåndsvisningen henter et lille udsnit direkte fra en Cloud Optimized
 GeoTIFF-fil, når en bygningspopup åbnes. Den starter med nord, hvis billedet
