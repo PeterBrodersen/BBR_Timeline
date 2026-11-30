@@ -71,8 +71,9 @@ GeoTIFF-fil, når en bygningspopup åbnes. Den starter med nord, hvis billedet
 findes, og pilene skifter mellem de tilgængelige retninger. Udsnittets position
 beregnes ud fra fotokameraets metadata med en anslået terrænhøjde på 20 meter;
 det kan derfor afvige fra bygningens præcise placering i billedet.
-Da skråfoto-CDN'en ikke tillader token-headeren fra browseren, sendes tokenet i
-billed-URL'en. En offentlig statisk side kan derfor ikke holde tokenet hemmeligt.
+Søge-API'et og billed-URL'en sender begge Dataforsyningen-tokenet som en
+URL-parameter, da skråfoto-CDN'en ikke tillader token-headeren fra browseren.
+En offentlig statisk side kan derfor ikke holde tokenet hemmeligt.
 
 `www/config.js` er ignoreret af Git. Læg ikke tokens i `config.example.js` eller
 andre filer, der skal deles.

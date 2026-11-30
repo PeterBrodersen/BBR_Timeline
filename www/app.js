@@ -997,11 +997,11 @@
 			'filter-lang': 'cql-json',
 			'filter-crs': 'http://www.opengis.net/def/crs/OGC/1.3/CRS84',
 			crs: 'http://www.opengis.net/def/crs/OGC/1.3/CRS84',
-			limit: '10'
+			limit: '10',
+			token: DATAFORSYNINGEN_TOKEN
 		});
 		return fetchJson(OBLIQUE_API_URL + '?' + params.toString(), {
 			headers: {
-				token: DATAFORSYNINGEN_TOKEN,
 				Accept: 'application/geo+json'
 			}
 		}).then(function (data) {
